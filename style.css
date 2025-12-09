@@ -1,0 +1,1169 @@
+/* ================================
+   ZÁKLAD – BARVY, TYPOGRAFIE
+   ================================ */
+
+:root {
+    --tmava-zelen: #050f0b;
+    --tmava-zelen-2: #07150e;
+    --stredni-zelen: #133824;
+    --svetla-zelen: #5cc26f;
+    --zluta: #f3c548;
+    --bezova: #f7f0de;
+    --text-svetly: #f9f9f9;
+    --text-tichy: #c8d3c7;
+    --seda-placeholder: #d0d0d0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--tmava-zelen);
+    color: var(--text-svetly);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Kontejner – drží šířku obsahu */
+.kontejner {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+/* Nadpisy – serif */
+h1, h2, h3 {
+    font-family: "Playfair Display", "Times New Roman", serif;
+}
+
+/* Pomocné třídy pro zarovnání textu */
+.stred {
+    text-align: center;
+}
+
+/* ================================
+   HLAVIČKA + HERO POZADÍ
+   ================================ */
+
+.obal-hero {
+    background-image: url(imgs/header_image.jpg);
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Překryv tmavé barvy*/
+.obal-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(5, 15, 11, 0.7),
+        rgba(5, 15, 11, 1)
+    );
+    pointer-events: none;
+
+}
+
+.hlavicka {
+    position: relative;
+    z-index: 1;
+    padding: 20px 0 10px;
+}
+
+.navigace-obal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* Logo */
+.logo-obal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-ikona {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--svetla-zelen);
+}
+
+.logo-text {
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+}
+
+/* Navigace */
+.navigace {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+}
+
+.navigace a {
+    color: var(--text-svetly);
+    text-decoration: none;
+    position: relative;
+}
+
+.navigace a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--svetla-zelen);
+    transition: width 0.25s ease;
+}
+
+.navigace a:hover::after {
+    width: 100%;
+}
+
+/* Tlačítko v nav */
+.tlacitko-primarni {
+    border: none;
+    background: var(--zluta);
+    color: #1b170c;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tlacitko-primarni:hover {
+    filter: brightness(1.05);
+}
+
+.tlacitko-nav {
+    white-space: nowrap;
+}
+
+/* ================================
+   HERO SEKCE
+   ================================ */
+
+.sekce-hero {
+    position: relative;
+    z-index: 1;
+    padding: 80px 0 120px;
+    text-align: center;
+}
+
+.hero-nadpis {
+    font-size: clamp(72px, 5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.hero-text {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-tichy);
+    font-size: 15px;
+}
+
+/* Akční oblast pod textem */
+.hero-akce {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tlacitko-sekundarni {
+    border-radius: 999px;
+    border: 1px solid #ffffff;
+    background: transparent;
+    color: #ffffff;
+    padding: 12px 26px;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tlacitko-sekundarni:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Pilulka s telefonem */
+.hero-kontakt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #102418;
+    border-radius: 999px;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-kruhovy-prvek {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--svetla-zelen);
+}
+
+.hero-kontakt-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-kontakt-label {
+    font-size: 11px;
+    color: var(--text-tichy);
+}
+
+.hero-kontakt-cislo {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ================================
+   KARTA S RECENZÍ
+   ================================ */
+
+.sekce-recenze {
+    margin-top: -70px; /* karta přesahuje do hero – jako v šabloně */
+    padding-bottom: 80px;
+}
+
+.recenze-karta {
+    background: var(--stredni-zelen);
+    border-radius: 26px;
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: center;
+    position: relative;
+}
+
+.recenze-hvezdy {
+    font-size: 14px;
+    color: var(--zluta);
+    margin-bottom: 10px;
+}
+
+.recenze-hvezdy span {
+    color: var(--text-svetly);
+    margin-left: 4px;
+    font-size: 13px;
+}
+
+.recenze-text {
+    font-size: 14px;
+    color: var(--text-tichy);
+    margin-bottom: 24px;
+}
+
+.recenze-klient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.avatar {
+    border-radius: 50%;
+    background-image: url(imgs/avatar\ klientka.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.placeholder-maly {
+    width: 52px;
+    height: 52px;
+}
+
+.klient-jmeno {
+    font-weight: 600;
+}
+
+.klient-popis {
+    font-size: 12px;
+    color: var(--text-tichy);
+}
+
+/* Štítky v kartě */
+.recenze-stitky {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stitok {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-tichy);
+}
+
+/* Velký placeholder obrázku */
+.placeholder-velky {
+    width: 100%;
+    height: 220px;
+    background-image: url(imgs/Recenze.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 22px;
+}
+
+/* ================================
+   SEKCE ZKUŠENOSTI
+   ================================ */
+
+.sekce-zkusenosti {
+    padding: 40px 0 40px;
+    background: var(--tmava-zelen-2);
+}
+
+.zkusenosti-obsah {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.placeholder-siroky {
+    width: 100%;
+    height: 260px;
+    background-image: url(imgs/rostliny.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    position: relative;
+}
+
+.placeholder-napis {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font-size: 12px;
+    color: #555;
+}
+
+.zkusenosti-text p {
+    color: var(--text-tichy);
+    font-size: 14px;
+    margin-top: 16px;
+    margin-bottom: 24px;
+}
+
+.zkusenosti-spodek {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.zkusenosti-badge {
+    background: #0f2418;
+    border-radius: 18px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-velke {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--svetla-zelen);
+}
+
+.badge-text {
+    font-size: 12px;
+    color: var(--text-tichy);
+}
+
+.sekce-nadpis {
+    font-size: clamp(26px, 3.2vw, 34px);
+}
+
+.sekce-podnadpis {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-tichy);
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ================================
+   SLUŽBY
+   ================================ */
+
+.sekce-sluzby {
+    padding: 70px 0;
+    background: var(--tmava-zelen);
+}
+
+.sluzby-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.sluzba-karta {
+    background: #081910;
+    border-radius: 20px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sluzba-ikona {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    border: 2px solid var(--svetla-zelen);
+    margin-bottom: 6px;
+}
+
+.sluzba-karta h3 {
+    font-size: 16px;
+}
+
+.sluzba-karta p {
+    font-size: 13px;
+    color: var(--text-tichy);
+}
+
+.tlacitko-link {
+    align-self: flex-start;
+    margin-top: 8px;
+    background: none;
+    border: none;
+    color: var(--svetla-zelen);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ================================
+   STATISTIKY
+   ================================ */
+
+.sekce-statistiky {
+    padding: 60px 0 80px;
+    background: var(--tmava-zelen);
+}
+
+.statistiky-obsah {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.statistiky-text p {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--text-tichy);
+}
+
+.statistiky-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.stat-blok {
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    padding-left: 16px;
+}
+
+.stat-cislo {
+    font-size: 20px;
+    color: var(--zluta);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.stat-popis {
+    font-size: 12px;
+    color: var(--text-tichy);
+}
+
+/* ================================
+   RESPONZIVITA
+   ================================ */
+
+@media (max-width: 992px) {
+    .navigace {
+        display: none; /* pro jednodušší obhajobu bez JS menu */
+    }
+
+    .statistiky-obsah,
+    .zkusenosti-obsah,
+    .recenze-karta {
+        grid-template-columns: 1fr;
+    }
+
+    .produkter-hlavni {
+        transform: none;
+    }
+
+    .produkty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sluzby-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .statistiky-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .sekce-hero {
+        padding-top: 60px;
+        padding-bottom: 90px;
+    }
+
+    .sekce-recenze {
+        margin-top: -40px;
+    }
+
+    .produkty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sluzby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistiky-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .statistiky-obsah {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-akce {
+        flex-direction: column;
+    }
+
+    .statistiky-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loga-obsah {
+        justify-content: center;
+    }
+}
+
+/* ===================================
+   CTA NEWSLETTER BLOK
+   =================================== */
+
+.cta-newsletter {
+    padding: 50px 0;
+    border-radius: 20px;
+    width: min(1200px, 90%);
+    margin: 60px auto;
+}
+
+.cta-newsletter-obsah {
+    padding: 40px;
+    background: var(--stredni-zelen);
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.cta-text h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.cta-text p {
+    font-size: 14px;
+    color: var(--text-tichy);
+    max-width: 420px;
+}
+
+/* Pravá část – formuláře */
+.cta-formulare {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cta-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cta-input-obal {
+    display: flex;
+    background: #0f2418;
+    padding: 6px;
+    border-radius: 50px;
+    gap: 6px;
+}
+
+.cta-input-obal input {
+    border: none;
+    outline: none;
+    padding: 12px 16px;
+    border-radius: 50px;
+    background: transparent;
+    color: var(--text-svetly);
+    width: 200px;
+}
+
+.cta-input-obal input::placeholder {
+    color: var(--text-tichy);
+}
+
+/* Tlačítko */
+.tlacitko-cta {
+    background: var(--zluta);
+    border: none;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1b170c;
+    white-space: nowrap;
+}
+
+.tlacitko-cta:hover {
+    filter: brightness(1.1);
+}
+
+.cta-info {
+    font-size: 11px;
+    color: var(--text-tichy);
+}
+
+.cta-info a {
+    color: var(--zluta);
+    text-decoration: underline;
+}
+
+
+/* ===================================
+   FOOTER – SLIM VERZE
+   =================================== */
+
+.paticka-cta {
+    background: var(--stredni-zelen);
+    padding: 60px 0;
+    color: white;
+}
+
+.paticka-cta-obsah {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+/* Levá část s logem */
+.paticka-logo-blok {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.paticka-ikona {
+    border-color: white;
+}
+
+.paticka-logo-text {
+    color: white;
+    font-size: 20px;
+}
+
+.paticka-popis {
+    font-size: 13px;
+    color: white;
+}
+
+/* Sloupce */
+.paticka-sloup h4 {
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.paticka-sloup p {
+    font-size: 13px;
+    color: white;
+    margin-bottom: 6px;
+}
+
+/* Responsivita */
+@media (max-width: 768px) {
+    .paticka-cta-obsah {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .cta-newsletter-obsah {
+        text-align: center;
+    }
+
+    .cta-input-obal {
+        flex-direction: column;
+    }
+
+    .cta-input-obal input {
+        width: 100%;
+    }
+
+    .paticka-cta-obsah {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HERO – O NÁS */
+.about-hero {
+    padding: 100px 0 80px;
+}
+
+.about-hero-obsah {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.about-hero-text h2, .about-mise h2, .about-tym h2, .nadpisos {
+    font-size: clamp(36px, 4vw, 48px);
+    margin-bottom: 14px;
+}
+
+.about-hero-text p {
+    font-size: 15px;
+    color: var(--text-tichy);
+    max-width: 500px;
+}
+
+.about-hero-obrazek {
+    height: 300px;
+    border-radius: 20px;
+    background-image: url(imgs/team.jpg);
+    background-size: cover;
+}
+
+/* SEKCE MISE */
+.about-mise {
+    padding: 60px 0;
+}
+
+.mise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.mise-text p {
+    margin: 16px 0;
+    color: var(--text-tichy);
+    font-size: 15px;
+}
+
+/* SEKCE TÝM */
+.about-tym {
+    padding: 60px 0 80px;
+}
+
+.tym-grid {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.tym-karta {
+    text-align: center;
+    padding: 20px;
+}
+
+.tym-foto {
+    width: 120px;
+    height: 120px;
+    background-image: url(imgs/women_1.jpg);
+    background-size: cover;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+}
+
+.tym-karta h3 {
+    margin-bottom: 6px;
+}
+
+.tym-karta p {
+    font-size: 13px;
+    color: var(--text-tichy);
+}
+
+/* RESPONSIVITA */
+@media (max-width: 900px) {
+
+    .about-hero-obsah,
+    .mise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tym-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .tym-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================
+   HERO – SLUŽBY
+================================ */
+
+.services-hero {
+    padding: 90px 0 70px;
+}
+
+.services-hero-obsah {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.services-hero-text h1 {
+    font-size: clamp(36px, 4vw, 48px);
+    margin-bottom: 12px;
+}
+
+.services-hero-text p {
+    font-size: 15px;
+    color: var(--text-tichy);
+    max-width: 480px;
+}
+
+.services-hero-obrazek {
+    height: 280px;
+    background-image: url(/imgs/takingcare.jpg);
+    background-size: cover;
+    border-radius: 24px;
+}
+
+/* ================================
+   GRID SLUŽEB
+================================ */
+
+.services-seznam {
+    padding: 60px 0 80px;
+}
+
+.services-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.service-karta {
+    background: #0b1a13;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-img {
+    height: 160px;
+    background-image: url(imgs/monitoring.jpg);
+    background-size: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+}
+
+.service-karta h3 {
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.service-karta p {
+    font-size: 14px;
+    color: var(--text-tichy);
+    margin-bottom: 12px;
+}
+
+/* ================================
+   RESPONSIVITA
+================================ */
+
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .services-hero-obsah {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================================
+   KONTAKT – HERO
+   =================================== */
+
+.contact-hero {
+    padding: 90px 0 60px;
+}
+
+.contact-hero-obsah {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.contact-hero-text h1 {
+    font-size: clamp(36px, 4vw, 48px);
+    margin-bottom: 14px;
+}
+
+.contact-hero-text p {
+    font-size: 15px;
+    color: var(--text-tichy);
+    max-width: 520px;
+    margin-bottom: 20px;
+}
+
+.contact-info-kratce p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.contact-hero-obrazek {
+    height: 260px;
+    border-radius: 22px;
+    background-image: url(imgs/planthelp.jpg);
+    background-size: cover;
+}
+
+/* Aktivní položka v menu (můžeš využít i na ostatních stránkách) */
+.aktivni {
+    color: var(--svetla-zelen);
+}
+
+/* ===================================
+   KONTAKT – HLAVNÍ SEKCE
+   =================================== */
+
+.contact-main {
+    padding: 50px 0 70px;
+    background: var(--tmava-zelen-2);
+}
+
+.contact-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.contact-blok-info h2,
+.contact-blok-form h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.contact-blok-info p {
+    font-size: 14px;
+    color: var(--text-tichy);
+    margin-bottom: 24px;
+}
+
+/* Karty s kontakty */
+.contact-karty {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.contact-karta {
+    background: #0b1a13;
+    border-radius: 14px;
+    padding: 16px 14px;
+}
+
+.contact-karta h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.contact-karta p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.contact-karta span {
+    font-size: 12px;
+    color: var(--text-tichy);
+}
+
+/* FORMULÁŘ */
+.contact-formular {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-rada {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.form-skupina {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-skupina label {
+    font-size: 13px;
+}
+
+.form-skupina input,
+.form-skupina textarea {
+    border-radius: 10px;
+    border: 1px solid #1e3426;
+    background: #050f0b;
+    padding: 10px 12px;
+    color: var(--text-svetly);
+    font-size: 14px;
+    outline: none;
+}
+
+.form-skupina input::placeholder,
+.form-skupina textarea::placeholder {
+    color: var(--text-tichy);
+}
+
+/* ===================================
+   RESPONSIVITA – KONTAKT
+   =================================== */
+
+@media (max-width: 992px) {
+
+    .contact-hero-obsah,
+    .contact-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-karty {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .contact-karty {
+        grid-template-columns: 1fr;
+    }
+
+    .form-rada {
+        grid-template-columns: 1fr;
+    }
+}
